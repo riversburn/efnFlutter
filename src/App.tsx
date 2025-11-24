@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
-import { MessageSquare, Code2, Wrench } from 'lucide-react';
-import { Header, Sidebar, Chat, ToolExecutor, CodeOutput, Settings } from './components';
+import { MessageSquare, Code2, Eye, Wrench } from 'lucide-react';
+import { Header, Sidebar, Chat, ToolExecutor, CodeOutput, Preview, Settings } from './components';
 import { useAppStore } from './stores/appStore';
 import { useChatStore } from './stores/chatStore';
 import { useToolStore } from './stores/toolStore';
 import clsx from 'clsx';
 
-type Tab = 'chat' | 'output';
+type Tab = 'chat' | 'output' | 'preview';
 
 function App() {
   const { initWebSocket, toolExecutorOpen, toggleToolExecutor } = useAppStore();
@@ -70,6 +70,18 @@ function App() {
               <Code2 className="w-4 h-4" />
               Output
             </button>
+            <button
+              onClick={() => setActiveTab('preview')}
+              className={clsx(
+                'flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors',
+                activeTab === 'preview'
+                  ? 'bg-purple-500/20 text-purple-400'
+                  : 'text-gray-400 hover:text-white hover:bg-dark-elevated'
+              )}
+            >
+              <Eye className="w-4 h-4" />
+              Preview
+            </button>
 
             <div className="flex-1" />
 
@@ -89,7 +101,7 @@ function App() {
           <div className="flex-1 flex overflow-hidden">
             {/* Main Panel */}
             <div className="flex-1 overflow-hidden">
-              {activeTab === 'chat' ? <Chat /> : <CodeOutput />}
+              {activeTab === 'chat' ? <Chat /> : activeTab === 'output' ? <CodeOutput /> : <Preview />}
             </div>
 
             {/* Tool Executor Panel */}
